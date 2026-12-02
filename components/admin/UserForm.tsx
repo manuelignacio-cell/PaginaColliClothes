@@ -40,6 +40,7 @@ export default function UserForm({ initial = EMPTY, onSave }: UserFormProps) {
         <label className="form-label" htmlFor="uf-rol">Rol</label>
         <select id="uf-rol" className="form-select" value={form.rol} onChange={set("rol")}>
           <option value="cliente">Cliente</option>
+          <option value="vendedor">Vendedor</option>
           <option value="admin">Administrador</option>
         </select>
       </div>

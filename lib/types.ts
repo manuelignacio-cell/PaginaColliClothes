@@ -19,7 +19,7 @@ export interface Product {
   img?: string;
 }
 
-export type Role = "admin" | "cliente";
+export type Role = "admin" | "vendedor" | "cliente";
 
 export interface User {
   id: string;

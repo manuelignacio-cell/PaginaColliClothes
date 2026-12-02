@@ -123,7 +123,7 @@ export function resetDb() {
   const storage = getStorage();
   if (storage) {
     (Object.keys(seedData) as Collection[]).forEach((name) => storage.removeItem(keyOf(name)));
-    ["cart", "session"].forEach((name) => storage.removeItem(keyOf(name)));
+    ["cart", "session", "accessRole"].forEach((name) => storage.removeItem(keyOf(name)));
   }
   notify();
 }

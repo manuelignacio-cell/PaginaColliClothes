@@ -6,12 +6,14 @@ import AppLink from "@/components/AppLink";
 import ProductImage from "@/components/ProductImage";
 import { addItem } from "@/lib/cart";
 import { effectivePrice, formatCLP } from "@/lib/format";
-import { useCart, useCollection } from "@/lib/hooks";
+import { useAccessRole, useCart, useCollection } from "@/lib/hooks";
 
 export default function DetalleProducto() {
   const { id } = useParams<{ id: string }>();
   const [products, ready] = useCollection("products");
   const [cart, setCart] = useCart();
+  const [role] = useAccessRole();
+  const readOnly = role === "vendedor";
   const [cantidad, setCantidad] = useState(1);
   const [aviso, setAviso] = useState("");
   const product = products.find((p) => p.id === id);
@@ -29,6 +31,9 @@ export default function DetalleProducto() {
         <p className="fs-4">
           <strong className="precio">{formatCLP(effectivePrice(product))}</strong>
         </p>
+        {readOnly ? (
+          <div className="alert alert-info">Vista de vendedor: detalle del producto en modo solo lectura.</div>
+        ) : (
         <div className="d-flex gap-2 align-items-center mb-3">
           <label htmlFor="cantidad" className="form-label mb-0">Cantidad</label>
           <input
@@ -51,8 +56,10 @@ export default function DetalleProducto() {
             {product.stock <= 0 ? "Sin stock" : "Añadir al carrito"}
           </button>
         </div>
-        <AlertMessage message={aviso} type="success" />
-        <AppLink href="/carrito">Ir al carrito</AppLink>
+        )}
+        {!readOnly && <AlertMessage message={aviso} type="success" />}
+        {!readOnly && <AppLink href="/carrito">Ir al carrito</AppLink>}
+        {readOnly && <AppLink href="/productos">Volver al catálogo</AppLink>}
       </div>
     </div>
   );

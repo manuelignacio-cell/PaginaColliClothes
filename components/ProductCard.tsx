@@ -6,9 +6,10 @@ import ProductImage from "./ProductImage";
 interface ProductCardProps {
   product: Product;
   onAdd: (product: Product) => void;
+  readOnly?: boolean;
 }
 
-export default function ProductCard({ product, onAdd }: ProductCardProps) {
+export default function ProductCard({ product, onAdd, readOnly = false }: ProductCardProps) {
   const sinStock = product.stock <= 0;
   return (
     <div className="card h-100" data-testid="product-card">
@@ -23,9 +24,11 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
         <p className="mt-auto mb-2">
           <strong className="precio">{formatCLP(effectivePrice(product))}</strong>
         </p>
-        <button className="btn btn-primary btn-sm" onClick={() => onAdd(product)} disabled={sinStock}>
-          {sinStock ? "Sin stock" : "Añadir al carrito"}
-        </button>
+        {!readOnly && (
+          <button className="btn btn-primary btn-sm" onClick={() => onAdd(product)} disabled={sinStock}>
+            {sinStock ? "Sin stock" : "Añadir al carrito"}
+          </button>
+        )}
       </div>
     </div>
   );

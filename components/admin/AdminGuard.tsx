@@ -9,7 +9,7 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
   const [user, ready] = useSession();
   const allowed = user?.rol === "admin";
   useEffect(() => {
-    if (ready && !allowed) router.replace("/login");
+    if (ready && !allowed) router.replace("/");
   }, [ready, allowed, router]);
   if (!ready) return <p>Cargando…</p>;
   if (!allowed) return <p>Acceso solo para administradores.</p>;

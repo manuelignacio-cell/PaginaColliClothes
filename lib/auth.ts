@@ -1,6 +1,6 @@
 import { create, readAll, readKey, removeKey, writeKey, getById } from "./db";
 import { isValidEmail } from "./format";
-import type { User } from "./types";
+import type { Role, User } from "./types";
 
 export interface AuthResult {
   ok: boolean;
@@ -23,6 +23,7 @@ export function register(data: RegisterData): AuthResult {
   if (exists) return { ok: false, error: "Ya existe una cuenta con ese correo." };
   const user = create("users", { ...data, correo: data.correo.trim(), rol: "cliente" });
   writeKey("session", user.id);
+  writeKey("accessRole", user.rol);
   return { ok: true, user };
 }
 
@@ -32,11 +33,37 @@ export function login(correo: string, clave: string): AuthResult {
   );
   if (!user) return { ok: false, error: "Correo o contraseña incorrectos." };
   writeKey("session", user.id);
+  writeKey("accessRole", user.rol);
   return { ok: true, user };
 }
 
 export function logout() {
   removeKey("session");
+  removeKey("accessRole");
+}
+
+/** Activa el catálogo en modo consulta, sin cuenta ni permisos de escritura. */
+export function startSellerMode() {
+  removeKey("session");
+  writeKey("accessRole", "vendedor" satisfies Role);
+}
+
+/** Activa la tienda para un cliente invitado, sin iniciar sesión. */
+export function startGuestMode() {
+  removeKey("session");
+  writeKey("accessRole", "cliente" satisfies Role);
+}
+
+/** Limpia cualquier perfil activo antes de mostrar el formulario de administrador. */
+export function prepareAdminLogin() {
+  removeKey("session");
+  removeKey("accessRole");
+}
+
+export function currentRole(): Role | null {
+  const selected = readKey<Role | null>("accessRole", null);
+  if (selected) return selected;
+  return currentUser()?.rol ?? null;
 }
 
 export function currentUser(): User | undefined {

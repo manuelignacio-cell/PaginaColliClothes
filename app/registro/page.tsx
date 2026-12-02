@@ -13,7 +13,7 @@ export default function Registro() {
         onRegister={(data) => {
           const result = register(data);
           if (!result.ok) return result.error;
-          router.push("/");
+          router.push("/tienda");
         }}
       />
       <p className="mt-3 small">¿Ya tienes cuenta? <AppLink href="/login">Iniciar sesión</AppLink></p>

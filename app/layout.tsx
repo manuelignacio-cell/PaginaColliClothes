@@ -3,6 +3,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import AccessGuard from "@/components/AccessGuard";
 
 export const metadata: Metadata = {
   title: "Colli Clothes",
@@ -14,7 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es">
       <body>
         <Navbar />
-        <main className="container py-4">{children}</main>
+        <main className="container py-4"><AccessGuard>{children}</AccessGuard></main>
         <Footer />
       </body>
     </html>
